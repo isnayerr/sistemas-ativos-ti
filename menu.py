@@ -55,20 +55,24 @@ while True:
         if not id_ativo or not nome or not responsavel or not setor or not tipo_escolhido:
             print("Erro! Todos os campos são obrigatórios.")
         else:
-            try:
-                tipo_real = TipoAtivo(int(tipo_escolhido))
+            ativos_dict = carregar_ativos()
+            if id_ativo in ativos_dict:
+                print(f"Erro! Já existe um ativo com o ID {id_ativo}.")
+            else:
+                try:
+                    tipo_real = TipoAtivo(int(tipo_escolhido))
 
-                with open("ativos.txt", "a") as arquivo:
-                    arquivo.write(f"{id_ativo}|{nome}|{responsavel}|{setor}|{tipo_real.name}\n")
+                    with open("ativos.txt", "a") as arquivo:
+                        arquivo.write(f"{id_ativo}|{nome}|{responsavel}|{setor}|{tipo_real.name}\n")
 
-                print(f"\nAtivo cadastrado com sucesso!")
-                print(f"ID: {id_ativo}")
-                print(f"Nome: {nome}")
-                print(f"Responsável: {responsavel}")
-                print(f"Setor: {setor}")
-                print(f"Tipo: {tipo_real.name}")
-            except:
-                print("Tipo inválido! Ativo não cadastrado.")
+                    print(f"\nAtivo cadastrado com sucesso!")
+                    print(f"ID: {id_ativo}")
+                    print(f"Nome: {nome}")
+                    print(f"Responsável: {responsavel}")
+                    print(f"Setor: {setor}")
+                    print(f"Tipo: {tipo_real.name}")
+                except:
+                    print("Tipo inválido! Ativo não cadastrado.")
 
     elif opcao == "2":
         print("\n=== Buscar Ativo ===")
@@ -175,7 +179,15 @@ while True:
                         print(f"\nAtivo encontrado: {dados[1]}")
                         confirmacao = input("Tem certeza que deseja deletar? (s/n): ")
                         if confirmacao.lower() == "s":
-                            print("Ativo deletado com sucesso!")
+                            try:
+                                with open("vulnerabilidades.txt", "r") as arq_vuln:
+                                    vulns = arq_vuln.readlines()
+                                novas_vulns = [v for v in vulns if v.strip().split("|")[0] != busca]
+                                with open("vulnerabilidades.txt", "w") as arq_vuln:
+                                    arq_vuln.writelines(novas_vulns)
+                            except:
+                                pass
+                            print("Ativo e vulnerabilidades associadas deletados com sucesso!")
                         else:
                             novas_linhas.append(linha)
                             print("Operação cancelada!")
