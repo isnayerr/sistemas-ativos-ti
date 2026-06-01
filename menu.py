@@ -1,3 +1,5 @@
+# Funcionalidade: Gerenciamento de Vulnerabilidades
+
 from enum import Enum
 
 class TipoAtivo(Enum):
