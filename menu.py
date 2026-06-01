@@ -1,3 +1,5 @@
+# Funcionalidade: Dicionários para otimização de buscas
+
 from enum import Enum
 
 class TipoAtivo(Enum):
